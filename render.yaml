@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: party-budget-planner
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    disk:
+      name: party-planner-sqlite
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_PATH
+        value: /app/data/party-planner.sqlite
+      - key: AI_PROVIDER
+        value: auto
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GOOGLE_MAPS_SERVER_API_KEY
+        sync: false
+      - key: GOOGLE_MAPS_BROWSER_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false

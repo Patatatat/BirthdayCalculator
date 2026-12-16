@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Party Budget Planner — Smart Quantities, Real Store Prices &amp; AI Assistant</title>
+    <meta
+      name="description"
+      content="Organize birthday parties and gatherings effortlessly. Calculate exact food and drink quantities, compare local Mexican store prices, optimize your budget, and generate printable shopping lists."
+    />
+    <meta name="theme-color" content="#289DE0" />
+    <meta name="application-name" content="Party Budget Planner" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Party Budget Planner — Public Beta" />
+    <meta
+      property="og:description"
+      content="Plan birthday parties without overspending or under-buying food. Explainable quantity math, real local store comparisons, nearby store discovery, and an AI assistant."
+    />
+    <meta property="og:image" content="./icons/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Party Budget Planner — Public Beta" />
+    <meta
+      name="twitter:description"
+      content="Smart party quantity calculator, Mexican store price comparison engine, and AI shopping assistant."
+    />
+
+    <!-- PWA & iOS Home Screen Support -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="PartyBudget" />
+
+    <!-- Friendly Geometric Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .initial-splash {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(180deg, #eaf4fc 0%, #f5fafe 60%, #ffffff 100%);
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        color: #1a242d;
+      }
+      .initial-splash-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        text-align: center;
+      }
+      .initial-splash-spinner {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 3px solid #d5eaf8;
+        border-top-color: #289de0;
+        animation: pbp-spin 0.8s linear infinite;
+      }
+      @keyframes pbp-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="initial-splash">
+        <div class="initial-splash-card">
+          <img
+            src="./icons/icon-192.png"
+            alt="Party Budget Planner"
+            width="64"
+            height="64"
+            style="border-radius: 16px; box-shadow: 0 8px 20px rgba(40, 157, 224, 0.22)"
+          />
+          <div style="font-size: 18px; font-weight: 800">
+            Party <span style="color: #289de0">Budget Planner</span>
+          </div>
+          <div class="initial-splash-spinner" aria-label="Loading application"></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
