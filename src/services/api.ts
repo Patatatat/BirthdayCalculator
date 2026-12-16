@@ -39,7 +39,14 @@ const API_BASE =
   (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ||
   '/api';
 
+export const IS_STATIC_ONLY =
+  import.meta.env.VITE_STATIC_ONLY === 'true' &&
+  !(import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim();
+
 async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
+  if (IS_STATIC_ONLY) {
+    throw new Error('Static PWA mode');
+  }
   const res = await fetch(`${API_BASE}${url}`, {
     headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) },
     ...init,

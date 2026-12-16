@@ -1018,7 +1018,14 @@ export default function App() {
             quantity math &amp; real local store price comparisons. Location
             access is always optional.
           </div>
-          <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+          <div
+            style={{
+              display: 'flex',
+              gap: 10,
+              alignItems: 'center',
+              flexWrap: 'wrap',
+            }}
+          >
             <button
               type="button"
               className="btn btn-sm btn-secondary"

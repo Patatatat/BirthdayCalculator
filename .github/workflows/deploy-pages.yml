@@ -36,6 +36,7 @@ jobs:
       - name: Build production PWA bundle
         env:
           VITE_BASE_PATH: /BirthdayCalculator/
+          VITE_STATIC_ONLY: 'true'
         run: npm run build
 
       - name: Copy SPA 404 fallback
